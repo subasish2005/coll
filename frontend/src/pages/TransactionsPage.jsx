@@ -5,6 +5,7 @@ import TransactionTable from "../components/TransactionTable";
 export default function TransactionsPage() {
     const [transactions, setTransactions] = useState([]);
     const [error, setError] = useState("");
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         let active = true;
@@ -13,11 +14,14 @@ export default function TransactionsPage() {
             try {
                 const data = await getTransactions();
                 if (active) {
-                    setTransactions(data);
+                    setTransactions(data || []);
+                    setError("");
+                    setLoading(false);
                 }
             } catch (err) {
                 if (active) {
                     setError(err.message);
+                    setLoading(false);
                 }
             }
         };
@@ -30,13 +34,29 @@ export default function TransactionsPage() {
 
     return (
         <>
-            <div>
-                <div className="page-title">Transactions</div>
-                <p className="subtle">Recent buy and sell activity.</p>
+            <div className="dashboard-header">
+                <div className="header-content">
+                    <div>
+                        <h1 className="header-title">Transactions</h1>
+                        <p className="header-subtitle">View your trading history and activity</p>
+                    </div>
+                </div>
             </div>
-            {error ? <div className="alert">{error}</div> : null}
-            <div className="panel">
-                <TransactionTable transactions={transactions} />
+
+            {error ? <div className="error-alert">{error}</div> : null}
+
+            <div className="stocks-section">
+                <div className="section-header-custom">
+                    <div>
+                        <h2 className="section-title">Transaction History</h2>
+                        <p className="section-subtitle">All your buy and sell transactions</p>
+                    </div>
+                </div>
+                {loading ? (
+                    <div className="empty-state">Loading transactions...</div>
+                ) : (
+                    <TransactionTable transactions={transactions} />
+                )}
             </div>
         </>
     );

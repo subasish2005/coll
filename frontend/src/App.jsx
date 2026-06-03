@@ -8,6 +8,8 @@ import DashboardPage from "./pages/DashboardPage";
 import PortfolioPage from "./pages/PortfolioPage";
 import TransactionsPage from "./pages/TransactionsPage";
 import MarketPage from "./pages/MarketPage";
+import OrdersPage from "./pages/OrdersPage";
+import CryptoMarketPage from "./pages/CryptoMarketPage";
 
 const RequireAuth = ({ token, children }) => {
     if (!token) {
@@ -68,6 +70,22 @@ export default function App() {
                         element={
                             <RequireAuth token={token}>
                                 <MarketPage />
+                            </RequireAuth>
+                        }
+                    />
+                    <Route
+                        path="/orders"
+                        element={
+                            <RequireAuth token={token}>
+                                <OrdersPage />
+                            </RequireAuth>
+                        }
+                    />
+                    <Route
+                        path="/crypto"
+                        element={
+                            <RequireAuth token={token}>
+                                <CryptoMarketPage />
                             </RequireAuth>
                         }
                     />

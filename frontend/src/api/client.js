@@ -72,3 +72,33 @@ export const sellStock = (stockId, quantity) =>
     });
 
 export const getTransactions = () => request("/transactions");
+
+export const placeOrder = (stockId, type, price, quantity) =>
+    request("/orders", {
+        method: "POST",
+        body: { stockId, type, price, quantity }
+    });
+
+export const getOrders = () => request("/orders");
+
+export const getOrderBook = (stockId) => request(`/orders/book/${stockId}`, { auth: false });
+
+export const cancelOrder = (orderId) =>
+    request(`/orders/${orderId}`, {
+        method: "DELETE"
+    });
+
+export const getCryptoPrices = () => request("/crypto/prices", { auth: false });
+
+export const getCryptoOrderBook = (symbol, limit = 20) =>
+    request(`/crypto/orderbook/${symbol}`, { auth: false, params: { limit } });
+
+export const getCryptoKlines = (symbol, interval = "1h", limit = 100) =>
+    request("/crypto/klines", { 
+        auth: false,
+        params: { symbol, interval, limit }
+    });
+
+export const getCryptoStats = () => request("/crypto/stats", { auth: false });
+
+export const getCryptoSymbols = () => request("/crypto/symbols", { auth: false });

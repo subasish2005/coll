@@ -1,4 +1,4 @@
-const sqlite3 = require("sqlite3").verbose();
+const Database = require("better-sqlite3");
 const path = require("path");
 const fs = require("fs");
 
@@ -9,51 +9,27 @@ if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });
 }
 
-const db = new sqlite3.Database(dbPath);
+const db = new Database(dbPath);
 
-const run = (sql, params = []) =>
-    new Promise((resolve, reject) => {
-        db.run(sql, params, function (err) {
-            if (err) {
-                reject(err);
-                return;
-            }
-            resolve(this);
-        });
-    });
+const run = (sql, params = []) => {
+    const stmt = db.prepare(sql);
+    return Promise.resolve(stmt.run(...params));
+};
 
-const get = (sql, params = []) =>
-    new Promise((resolve, reject) => {
-        db.get(sql, params, (err, row) => {
-            if (err) {
-                reject(err);
-                return;
-            }
-            resolve(row);
-        });
-    });
+const get = (sql, params = []) => {
+    const stmt = db.prepare(sql);
+    return Promise.resolve(stmt.get(...params));
+};
 
-const all = (sql, params = []) =>
-    new Promise((resolve, reject) => {
-        db.all(sql, params, (err, rows) => {
-            if (err) {
-                reject(err);
-                return;
-            }
-            resolve(rows);
-        });
-    });
+const all = (sql, params = []) => {
+    const stmt = db.prepare(sql);
+    return Promise.resolve(stmt.all(...params));
+};
 
-const exec = (sql) =>
-    new Promise((resolve, reject) => {
-        db.exec(sql, (err) => {
-            if (err) {
-                reject(err);
-                return;
-            }
-            resolve();
-        });
-    });
+const exec = (sql) => {
+    db.exec(sql);
+    return Promise.resolve();
+};
 
 const initDb = async () => {
     const schemaPath = path.join(__dirname, "..", "db", "schema.sql");
